@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Couple Survey</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p id="floatingHeartbeatText">💓 Tap "Bub" to hear my heartbeat 💓</p>
+
+  <div id="frontPage" class="front-page">
+  <h1>Hi Bub🐻💖</h1>
+  <p>I made something special just for you...</p>
+  <button id="openBtn">Open My Surprise 💌</button>
+</div>
+
+<audio id="heartbeatAudio" loop>
+  <source src="heartbeat.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Floating Hearts -->
+  <div class="hearts-container"></div>
+
+  <!-- MAIN SURPRISE PAGE -->
+  <div id="mainPage" class="container hiddenPage">
+
+    <h1>Happy Valentine’s Day, <span id="name"></span> 💘</h1>
+    <p>You make my world brighter every single day 🥹</p>
+
+    <div class="slideshow">
+  <img src="photo1.jpg" class="slide active">
+    <img src="photo2.jpg" class="slide">
+      <img src="photo3.jpg" class="slide">
+            <img src="photo4.jpg" class="slide">
+                  <img src="photo5.jpg" class="slide">
+                    <img src="photo6.jpg" class="slide">
+                          <img src="photo7.jpg" class="slide">
+                                <img src="photo8.jpg" class="slide">
+                                     <img src="photo9.jpg" class="slide">
+                                       <video src="love-video.mp4" class="slide" muted playsinline loop></video>
+
+</div>
+
+    <h2>Will you be my Valentine forever? 💞</h2>
+
+    <!-- Buttons -->
+    <div class="buttons">
+      <button id="yesBtn">YES 💕</button>
+      <button id="noBtn">NO 😢</button>
+    </div>
+
+    <!-- Hidden Love Message -->
+    <div id="loveMessage" class="hiddenMessage">
+      <div class="confetti-container"></div>
+      
+      <h2>YIEEEE😭❤️</h2>
+
+      <p>
+        Happy Valentine’s Day to us Long and our 2 years together. I can't still believe nga ning abot ta ani nga tuig, even though daghan nag challenges nga ning labay sa atong relationship, it became possible thanks to your patience and pag pili naho sa kanunay maski ako na ang mo buhi.
+      </p>
+
+      <p>
+        Thank you so much for all the good and bad times nga naa ka sa side naho giving all your love for me to feel. I am so grateful to have you in my life Bub💗. I really hope nga you'll be my date to marry boyfriend. I can't imagine myself anymore without you by my side, ga huna² pa lang ko mag to na akong luha.
+      </p>
+
+      <p>
+        Thinking the day nga ning take kog risk usab sa rs really made me so thankful coz again I felt love and can finally say IT'S WORTH IT.
+      </p>
+
+      <p>
+        Again Happy Valentine's Day Bub, and belated Happy 2nd Anniversary to us. I love you so muchh mwuahhh😗💗
+      </p>
+      <button id="restartBtn"> Relive This Surprise Again 💖</button>
+    </div>
+  </div>
+<!-- FINAL SECRET MESSAGE -->
+<div id="finalSecret" class="hiddenMessage" style="text-align:center; max-height:none;">
+  <h2>✨ Wait… before you go…</h2>
+  <p>💌 One last secret…</p>
+  <p>❤️ No matter how many times you restart… I will always choose you again.</p>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

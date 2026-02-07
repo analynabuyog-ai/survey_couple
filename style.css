@@ -1,0 +1,375 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #ffdde1 100%);
+  height: 100vh;
+  overflow: hidden;
+  color: #333;
+}
+
+/* FRONT PAGE */
+.front-page {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  
+  background: rgba(255, 255, 255, 0.95);
+  padding: 50px 60px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(255, 105, 180, 0.4);
+  z-index: 10;
+
+  /* Realistic heartbeat animation */
+  animation: heartbeatFront 1s infinite;
+}
+
+.front-page h1 {
+  color: #ff4d6d;
+  font-size: 36px;
+  margin-bottom: 15px;
+  text-shadow: 1px 1px 4px #ffb6c1;
+}
+
+.front-page p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.front-page button {
+  background: linear-gradient(135deg, #ff6ea1, #ff4d6d);
+  color: white;
+  padding: 15px 35px;
+  border: none;
+  border-radius: 25px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+}
+
+.front-page button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 25px rgba(255, 77, 109, 0.6);
+  background: linear-gradient(135deg, #ff4d6d, #ff2a55);
+}
+
+/* ---------- MAIN PAGE CONTAINER ---------- */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 90%;
+  max-width: 550px;
+  margin: 60px auto 60px auto; /* top & bottom spacing from viewport */
+  padding: 30px 25px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-radius: 35px;
+  box-shadow: 0 15px 40px rgba(255, 105, 180, 0.25);
+  position: relative;
+  z-index: 5;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(50px);
+  animation: fadeInUp 1s forwards;
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SLIDESHOW */
+.slideshow {
+  width: 100%;
+  height: 250px;
+  margin: 20px auto;
+  overflow: hidden;
+  border-radius: 25px;
+  box-shadow: 0 5px 20px rgba(255, 105, 180, 0.2);
+}
+
+.slide {
+  width: 100%;
+  height: 250px;
+  display: none;
+  object-fit: cover; /* Keeps everything centered and cropped nicely */
+  border-radius: 25px;
+}
+
+.slide.active {
+  display: block;
+}
+
+/* BUTTONS */
+.buttons {
+  display: flex;
+  justify-content: center; /* center horizontally */
+  margin-top: 20px;       /* space above buttons */
+  gap: 20px;              /* space between YES and NO */
+}
+
+#yesBtn, #noBtn {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+box-shadow: 0 8px 25px rgba(238, 54, 192, 0.6);
+}
+
+#yesBtn {
+  background: linear-gradient(135deg, #ff6ea1, #ff4d6d);
+  color: white;
+}
+
+#yesBtn:hover {
+transform: scale(1.1);
+box-shadow: 0 8px 25px rgba(105, 6, 80, 0.6);
+}
+#noBtn {
+  background: linear-gradient(135deg, #ff6ea1, #ff4d6d);
+  color: white;
+}
+
+#noBtn:hover {
+transform: scale(1.1);
+box-shadow: 0 8px 25px rgba(105, 6, 80, 0.6);
+}
+
+/* LOVE MESSAGE */
+.hiddenMessage {
+  display: none;
+  margin-top: 25px;
+  background: rgba(255, 230, 234, 0.9);
+  padding: 25px 20px;
+  border-radius: 25px;
+  max-height: 300px;
+  overflow-y: auto;
+  text-align: left;
+  box-shadow: 0 8px 25px rgba(255, 105, 180, 0.2);
+  line-height: 1.8;
+  font-size: 16px;
+  position: relative; /* REQUIRED: Anchor for the confetti */
+  overflow-x: hidden; /* Prevents confetti from causing horizontal scroll */
+}
+
+/* Fix the container to the message box */
+.confetti-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Individual Confetti Styling */
+.confetti {
+  position: absolute;
+  /* width and height must be identical for a perfect circle */
+  width: 10px !important;
+  height: 10px !important;
+  
+  /* border-radius: 50% turns a square into a circle */
+  border-radius: 50% !important; 
+  
+  animation: confettiFall linear forwards;
+  z-index: 10;
+}
+
+/* Colorful Variants */
+.confetti.color-1 { background-color: #ff6ea1; }
+.confetti.color-2 { background-color: #ffd700; }
+.confetti.color-3 { background-color: #00f2ff; }
+.confetti.color-4 { background-color: #7000ff; }
+.confetti.color-5 { background-color: #ff4d6d; }
+
+@keyframes confettiFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(350px) rotate(720deg); opacity: 0; }
+}
+
+/* Floating Hearts */
+.hearts-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 0;
+}
+
+.hearts-container span {
+  position: absolute;
+  bottom: -50px;
+  font-size: 30px;
+  opacity: 0.8;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity:1; }
+  100% { transform: translateY(-120vh); opacity:0; }
+}
+
+/* Confetti */
+/* Confetti Container - Now pinned to the message box */
+.confetti-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+  border-radius: 25px; /* Matches the message box */
+}
+
+/* Individual Confetti Piece */
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  opacity: 0.8;
+  border-radius: 2px; /* Slightly square/rect for classic look */
+  animation: confettiFall linear forwards;
+}
+
+/* Add different colors */
+.confetti.color-1 { background-color: #ff6ea1; }
+.confetti.color-2 { background-color: #ffd700; } /* Gold */
+.confetti.color-3 { background-color: #00f2ff; } /* Cyan */
+.confetti.color-4 { background-color: #7000ff; } /* Purple */
+.confetti.color-5 { background-color: #ff4d6d; }
+
+@keyframes confettiFall {
+  0% { 
+    transform: translateY(-20px) rotate(0deg); 
+    opacity: 1; 
+  }
+  100% { 
+    transform: translateY(350px) rotate(720deg); 
+    opacity: 0; 
+  }
+}
+
+/* HIDE MAIN PAGE AT START */
+.hiddenPage {
+  display: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 500px){
+  .container, .front-page { width: 90%; padding: 25px; }
+  .slide { height: 200px; }
+}
+@keyframes heartbeatFront {
+  0%, 25% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  10% {
+    transform: translate(-50%, -50%) scale(1.15); /* first beat */
+  }
+  20% {
+    transform: translate(-50%, -50%) scale(1.08); /* second beat */
+  }
+  50%, 100% {
+    transform: translate(-50%, -50%) scale(1); /* pause until next "1,2" */
+  }
+}
+ #restartBtn {
+  background: linear-gradient(135deg, #ff6ea1, #ff4d6d);
+  color: white;
+  padding: 10px 25px;       /* smaller padding */
+  border: none;
+  border-radius: 25px;      /* slightly less round */
+  font-size: 16px;          /* smaller font */
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 5px 15px rgba(255, 77, 109, 0.5);
+  transition: all 0.3s ease;
+}
+
+#restartBtn:hover {
+  transform: scale(1.08);   /* smaller scale on hover */
+  box-shadow: 0 8px 25px rgba(255, 77, 109, 0.7);
+  background: linear-gradient(135deg, #ff4d6d, #ff2a55);
+}
+
+
+#finalSecret {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  background: rgba(255, 230, 234, 0.95);
+  padding: 40px 30px;
+  border-radius: 35px;
+  z-index: 50;
+  font-size: 22px;
+  color: #ff4d6d;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(255, 105, 180, 0.25);
+
+  overflow: hidden; /* Prevent scrollbars */
+  white-space: normal; /* Allow normal wrapping */
+}
+
+#finalSecret {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  background: rgba(255, 230, 234, 0.95);
+  padding: 40px 30px;
+  border-radius: 35px;
+  z-index: 50;
+  font-size: 22px;
+  color: #ff4d6d;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(255, 105, 180, 0.25);
+  animation: fadeScale 2s forwards;
+}
+
+/* Fade + scale animation */
+@keyframes fadeScale {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+#floatingHeartbeatText {
+  position: fixed;
+  font-size: 18px;
+  color: #ff4d6d;
+  z-index: 100; 
+  pointer-events: none;
+}
